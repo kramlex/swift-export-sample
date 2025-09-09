@@ -21,6 +21,11 @@ struct ContentView: View {
 
             //Top-level function
             Text("The sum is: \(sum(a: myClass, b: nestedClass))")
+            
+            
+            Button("tdfdf") {
+                foo()
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         .padding()
@@ -33,6 +38,31 @@ struct ContentView: View {
         let _ = getLen("Hello")
         //Overloading functions
         overloaded(x: "hello")
+    }
+    
+    func foo() {
+        let loadedState = (loadedIntState() as? SomeInterface.Loaded)?.data
+        
+        switch loadedState {
+        case let loaded as SomeInterface.Loaded:
+            let base = loaded.data
+            print("loaded")
+        default:
+            print("loading")
+        }
+        let secondEnum = SomeEnum.SECOND_VALUE
+        let enumValue = SomeEnumWithAV.SECOND_VALUE.value
+        
+        print(enumValue)
+        
+        switch secondEnum {
+        case .SECOND_VALUE:
+            print("second")
+        case .SOME_VALUE:
+            print("first")
+        default:
+            print("unknown")
+        }
     }
 }
 
